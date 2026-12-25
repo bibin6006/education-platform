@@ -4,11 +4,15 @@ from db import get_published_articles, get_article_by_id
 
 app = FastAPI(title="Education News API")
 
-# Allow React dev server (Vite/CRA) to call this API
+# Allow Next.js (Docker or local) to call this API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
-    allow_methods=["GET"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5173",
+    ],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
